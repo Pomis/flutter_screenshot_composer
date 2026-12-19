@@ -1,0 +1,7 @@
+# Published from git, minus local builds and the example's renders.
+.dart_tool/
+build/
+example/build/
+example/.dart_tool/
+example/screenshot_composer/out/
+example/ios/Pods/

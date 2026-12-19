@@ -1,0 +1,41 @@
+name: flutter_screenshot_composer
+description: >-
+  Store screenshots built from your Flutter app's real widgets. Effects are
+  Dart code, a live studio lets a person move any piece by hand, and a
+  headless render writes PNGs and a manifest an agent can check.
+version: 0.1.0
+repository: https://github.com/Pomis/flutter_screenshot_composer
+issue_tracker: https://github.com/Pomis/flutter_screenshot_composer/issues
+topics:
+  - screenshots
+  - app-store
+  - marketing
+  - testing
+  - tools
+
+environment:
+  sdk: ^3.9.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  args: ^2.4.0
+  flutter:
+    sdk: flutter
+  # Only `package:flutter_screenshot_composer/headless.dart` (the render command) imports it.
+  # The studio never does.
+  flutter_test:
+    sdk: flutter
+  # The studio command talks to the running studio through it.
+  vm_service: ">=14.0.0 <17.0.0"
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+executables:
+  flutter_screenshot_composer:
+
+screenshots:
+  - description: Three App Store screenshots of the example app.
+    path: doc/images/example_ink.png
+  - description: The same set drawn on a second backdrop.
+    path: doc/images/example_sky.png

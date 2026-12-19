@@ -1,0 +1,7 @@
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    # A shot's file is named after its id, and ids start with their place
+    # in the store so the renders sort in order: 01_home.dart.
+    file_names: false

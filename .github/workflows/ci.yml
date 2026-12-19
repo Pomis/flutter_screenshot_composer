@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Flutter ${{ matrix.flutter }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the package supports, and the newest.
+        flutter: ["3.35.0", "stable"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.flutter == 'stable' && '' || matrix.flutter }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test bin example/lib example/screenshot_composer
+        if: matrix.flutter == 'stable'
+      - run: flutter analyze
+      - run: flutter test
+      - name: Render the example
+        working-directory: example
+        run: |
+          flutter pub get
+          dart run flutter_screenshot_composer render
+      - uses: actions/upload-artifact@v4
+        if: matrix.flutter == 'stable'
+        with:
+          name: example-renders
+          path: example/screenshot_composer/out/
+
+  publish-dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - run: flutter pub get
+      - run: dart pub publish --dry-run

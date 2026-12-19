@@ -1,0 +1,2 @@
+# Renders are rebuilt by `dart run flutter_screenshot_composer render`.
+out/
